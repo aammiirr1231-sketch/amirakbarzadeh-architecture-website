@@ -1,1 +1,89 @@
-const langSwitch=document.getElementById('langSwitch');let lang='fa';function setLanguage(next){lang=next;document.documentElement.lang=lang;document.body.dir=lang==='fa'?'rtl':'ltr';document.body.lang=lang;document.querySelectorAll('[data-fa][data-en]').forEach(el=>{el.innerHTML=el.dataset[lang]});langSwitch.textContent=lang==='fa'?'EN':'فا';document.title=lang==='fa'?'امیر اکبرزاده | معمار، مشاور و مدرس معماری':'Amir Akbarzadeh | Architect, Consultant & Educator';}langSwitch.addEventListener('click',()=>setLanguage(lang==='fa'?'en':'fa'));document.getElementById('year').textContent=new Date().getFullYear();const menu=document.getElementById('menuToggle');menu.addEventListener('click',()=>document.querySelector('.main-nav').classList.toggle('open'));document.querySelectorAll('.main-nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.main-nav').classList.remove('open')));
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  // Smooth scrolling
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", function (event) {
+      const target = document.querySelector(
+        this.getAttribute("href")
+      );
+
+      if (target) {
+        event.preventDefault();
+
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
+    });
+  });
+
+  // Scroll reveal animation
+  const revealElements = document.querySelectorAll(
+    ".section, .service-card, .project-card, .intro-grid"
+  );
+
+  revealElements.forEach(element => {
+    element.style.opacity = "0";
+    element.style.transform = "translateY(25px)";
+    element.style.transition = "opacity .7s ease, transform .7s ease";
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = "1";
+        entry.target.style.transform = "translateY(0)";
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12
+  });
+
+  revealElements.forEach(element => {
+    observer.observe(element);
+  });
+
+  // Active navigation
+  const sections = document.querySelectorAll("main section[id]");
+  const navLinks = document.querySelectorAll(".nav a");
+
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.toggle(
+            "active",
+            link.getAttribute("href") === "#" + entry.target.id
+          );
+        });
+      }
+    });
+  }, {
+    rootMargin: "-30% 0px -60% 0px"
+  });
+
+  sections.forEach(section => {
+    navObserver.observe(section);
+  });
+
+  // Header scroll effect
+  const header = document.querySelector(".header");
+
+  window.addEventListener("scroll", () => {
+    if (header) {
+      header.classList.toggle("scrolled", window.scrollY > 50);
+    }
+  });
+
+  // Image loading fallback
+  document.querySelectorAll("img").forEach(img => {
+    img.addEventListener("error", () => {
+      img.style.background = "#252525";
+      img.style.minHeight = "200px";
+    });
+  });
+
+});
