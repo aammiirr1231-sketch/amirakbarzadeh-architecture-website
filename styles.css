@@ -565,3 +565,208 @@ img {
     gap: 20px;
   }
 }
+
+/* =================================
+   PROFESSIONAL RESUME SECTION
+================================= */
+
+.resume {
+  background: var(--bg);
+  position: relative;
+}
+
+.resume-intro {
+  max-width: 760px;
+  margin: 30px 0 45px;
+}
+
+.resume-intro h2 {
+  font-size: clamp(28px, 4vw, 45px);
+  line-height: 1.8;
+  margin: 12px 0;
+}
+
+.resume-intro p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.resume-overview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.resume-overview-item {
+  background: var(--surface);
+  border: 1px solid #ffffff12;
+  padding: 25px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.resume-overview-item strong {
+  color: var(--gold);
+  font-size: 30px;
+  direction: ltr;
+}
+
+.resume-overview-item span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.resume-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.resume-card {
+  background: var(--surface);
+  border: 1px solid #ffffff12;
+  padding: 32px;
+  transition: .3s;
+}
+
+.resume-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+
+.resume-number {
+  color: var(--gold);
+  font-size: 13px;
+  direction: ltr;
+  display: inline-block;
+}
+
+.resume-card h3 {
+  font-size: 20px;
+  margin: 12px 0 20px;
+}
+
+.resume-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.resume-card li {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2.3;
+  padding-right: 18px;
+  position: relative;
+}
+
+.resume-card li::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 14px;
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+
+.resume-award {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  background: linear-gradient(120deg, #242016, #171717);
+  border: 1px solid #c9a45c50;
+  padding: 30px;
+  margin-top: 25px;
+}
+
+.resume-award-symbol {
+  color: var(--gold);
+  font-size: 45px;
+  flex-shrink: 0;
+}
+
+.resume-award span {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+  direction: ltr;
+  display: inline-block;
+}
+
+.resume-award h3 {
+  font-size: 20px;
+  margin: 8px 0;
+}
+
+.resume-award p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.resume-footer {
+  margin-top: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.resume-footer p {
+  color: var(--muted);
+  font-size: 13px;
+  max-width: 600px;
+  line-height: 2.2;
+}
+
+/* Resume responsive layout */
+
+@media (max-width: 650px) {
+
+  .resume-overview {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .resume-overview-item {
+    padding: 18px 22px;
+  }
+
+  .resume-overview-item strong {
+    font-size: 25px;
+  }
+
+  .resume-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .resume-card {
+    padding: 25px 22px;
+  }
+
+  .resume-award {
+    align-items: flex-start;
+    gap: 15px;
+    padding: 22px 18px;
+  }
+
+  .resume-award-symbol {
+    font-size: 32px;
+  }
+
+  .resume-award h3 {
+    font-size: 17px;
+  }
+
+  .resume-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .resume-footer .btn-primary {
+    text-align: center;
+  }
+}
